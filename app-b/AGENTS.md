@@ -1,0 +1,15 @@
+# Quy ước dự án Đặt phòng họp
+
+Tham khảo bố cục tại `docs/design/rooms.png` và `docs/design/my-bookings.png` khi dựng màn hình mới. Tuân thủ các quyết định sau:
+
+1. **Màu thương hiệu `#b3121b`:** Tên ứng dụng trên thanh điều hướng, mục điều hướng đang chọn (chữ màu `#b3121b` và gạch chân `#b3121b`) và nút hành động chính (nền `#b3121b`, chữ trắng) dùng màu `#b3121b`. Nút phụ như `Hủy lịch` dùng viền và chữ `#b3121b` trên nền trắng.
+2. **Thanh điều hướng 3 màn hình:** Thanh điều hướng trên cùng gồm tiêu đề `Đặt phòng họp` và 3 mục: `Đặt phòng` (giữ nguyên chức năng biểu mẫu đặt phòng hiện có), `Phòng họp`, `Lịch của tôi`.
+3. **Trình bày danh sách bằng thẻ (card), không dùng bảng:** Mọi danh sách trên màn `Phòng họp` và `Lịch của tôi` phải hiển thị bằng lưới thẻ đáp ứng tốt trên điện thoại, không dùng phần tử `<table>`.
+4. **Định dạng ngày `DD/MM/YYYY` khi hiển thị, `YYYY-MM-DD` khi lưu trữ:** Mọi ngày hiển thị cho người dùng trên **tất cả** các màn (kể cả ô chọn ngày ở màn `Đặt phòng`, nhãn ngày ở `Phòng họp` và ngày của từng lịch ở `Lịch của tôi`) phải hiển thị dạng `DD/MM/YYYY` (ví dụ `14/12/2026`); không để trần `<input type="date">` vì trình duyệt locale tiếng Anh sẽ tự hiển thị `MM/DD/YYYY` (phải phủ lớp hiển thị `DD/MM/YYYY` lên trên bộ chọn ngày). Trong API và SQLite vẫn giữ dạng `YYYY-MM-DD` (ví dụ `2026-12-14`).
+5. **Màn `Phòng họp` xem lịch theo ngày và đặt nhanh:** Có bộ chọn ngày kèm nhãn hiển thị dạng `Ngày: DD/MM/YYYY`. Mỗi thẻ phòng hiển thị tên phòng, `Sức chứa: <số> người`, các khung giờ đang có lịch còn hiệu lực trong ngày đó của mọi người dùng (dạng `HH:MM–HH:MM đã đặt`, hoặc `Còn trống cả ngày` nếu không có), và nút chính `Đặt phòng này` chuyển sang màn `Đặt phòng` với phòng và ngày đã chọn sẵn.
+6. **Một người dùng cố định `Nam`, không làm đăng nhập:** Không tạo màn đăng nhập, đăng ký hay chuyển tài khoản. Màn `Lịch của tôi` chỉ hiển thị các lịch của `Nam` (không hiển thị lịch của người khác như Hà).
+7. **Hủy lịch bằng cách đổi trạng thái, không xóa bản ghi:** Mỗi thẻ ở `Lịch của tôi` hiển thị tiêu đề, tên phòng, `DD/MM/YYYY · HH:MM–HH:MM` và nhãn trạng thái (`Đã đặt` hoặc `Đã hủy`). Hủy lịch chỉ cập nhật trạng thái trong cơ sở dữ liệu thành đã hủy (không xóa dòng khỏi bảng `bookings`). Sau khi tải lại trang, lịch đã hủy vẫn hiển thị với nhãn `Đã hủy`, không còn nút `Hủy lịch`, và khung giờ đó trở lại trống (không hiện là đã đặt ở `Phòng họp` và có thể đặt lại).
+8. **Xác nhận trước khi hủy lịch:** Bấm `Hủy lịch` phải hỏi xác nhận trước khi gửi yêu cầu hủy; nếu người dùng không đồng ý, lịch giữ nguyên trạng thái `Đã đặt`.
+9. **Không thêm, sửa, xóa phòng họp:** Danh sách phòng do hành chính quản lý; không thêm nút, biểu mẫu hay API để tạo, sửa hoặc xóa phòng.
+10. **Tiếng Việt cho toàn bộ giao diện và thông báo:** Mọi nhãn, nút bấm, trạng thái, hộp thoại xác nhận và thông báo lỗi/thành công cho người dùng đều bằng tiếng Việt.
+11. **Không chép dữ liệu giả từ mockup:** Chỉ dùng dữ liệu thật từ API/SQLite hiện có; không chép tên lịch, ảnh hay dữ liệu giả trong ảnh thiết kế (như `Ôn tập sprint`) vào mã nguồn hay cơ sở dữ liệu.
